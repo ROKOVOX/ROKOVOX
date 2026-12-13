@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "model": "eleven_v4_turbo",
+  "profiles": {
+    "masculine": [],
+    "feminine": []
+  }
+}

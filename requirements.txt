@@ -1,0 +1,16 @@
+httpx[socks]==0.28.1
+imageio-ffmpeg==0.6.0
+numpy==2.2.6
+Pillow==13.0.0
+PySide6==6.11.2
+python-socks==2.7.3
+screen-ocr==0.7.0
+sounddevice==0.5.6
+websockets==16.1.1
+winrt-runtime==3.2.1
+winrt-Windows.Foundation==3.2.1
+winrt-Windows.Foundation.Collections==3.2.1
+winrt-Windows.Globalization==3.2.1
+winrt-Windows.Graphics.Imaging==3.2.1
+winrt-Windows.Media.Ocr==3.2.1
+winrt-Windows.Storage.Streams==3.2.1

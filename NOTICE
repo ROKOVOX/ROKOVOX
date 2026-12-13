@@ -1,0 +1,12 @@
+ROKOVOX
+
+The original ROKOVOX source code is licensed under Apache License 2.0.
+Retain applicable copyright and attribution notices in the files and components
+to which they apply.
+
+Third-party components are distributed under their respective licenses.
+The source tree records third-party notices in packaging/clean/licenses.
+The Windows CLEAN distribution provides its third-party notices in licenses/.
+
+Project branding, game materials and user audio libraries are outside the grant
+of rights for the original ROKOVOX source code.

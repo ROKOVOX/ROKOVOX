@@ -1,0 +1,32 @@
+{
+  "character_scope_mode": "named_characters",
+  "capture_device": "Configure capture device",
+  "audio_output_device": "__system_default__",
+  "ocr_region": [
+    400,
+    846,
+    1120,
+    144
+  ],
+  "model": "eleven_v4_turbo",
+  "speed": 1.0,
+  "adaptive_speed": false,
+  "previous_text": false,
+  "debug_mode": false,
+  "dry_run": true,
+  "use_tts_cache": true,
+  "capture_width": 1920,
+  "capture_height": 1080,
+  "capture_input_fps": 30,
+  "ocr_fps": 20,
+  "stabilize_s": 0.045,
+  "runtime_baseline": "R1.1",
+  "elevenlabs_credit_reserve": 0,
+  "elevenlabs_session_credit_limit": 0,
+  "tts_resilience": true,
+  "streaming_tempo": true,
+  "verified_flash_fallback": {},
+  "lexicon_mode": "original",
+  "max_new_chars_per_session": null,
+  "voices": {}
+}

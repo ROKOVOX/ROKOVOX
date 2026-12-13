@@ -1,0 +1,11 @@
+/.venv/
+/data/
+/logs/
+/desktop-app-v04/
+/dist/
+/build/
+/.env
+/.env.*
+!/packaging/clean/.env.example
+__pycache__/
+*.py[cod]

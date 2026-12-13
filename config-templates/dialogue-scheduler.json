@@ -1,0 +1,7 @@
+{
+  "max_tts_requests": 2,
+  "max_background_jobs": 2,
+  "background_max_age_s": 3.0,
+  "lag_threshold_s": 10.0,
+  "priority_overrides": {}
+}

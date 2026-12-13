@@ -1,0 +1,22 @@
+{
+  "profile_id": "setup_required_unverified",
+  "allow_new_speaker_labels": false,
+  "zones": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "exclusion_zones": [],
+  "alignment": "center",
+  "alignment_tolerance": 0.12,
+  "min_height_fraction": 0.06,
+  "max_height_fraction": 0.4,
+  "max_gap_em": 1.0,
+  "min_height_ratio": 0.45,
+  "max_height_ratio": 1.8,
+  "max_body_lines": 2,
+  "split_gap_em": 4.0
+}

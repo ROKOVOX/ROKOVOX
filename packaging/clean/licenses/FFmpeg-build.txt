@@ -1,0 +1,26 @@
+FFmpeg 9.1 for Windows x64, with Rubber Band 4.0.0
+Copyright (c) 2000-2026 the FFmpeg developers
+Rubber Band copyright 2007-2024 Particular Programs Ltd
+
+This FFmpeg executable is offered under GPL version 3 or later.
+See GPL-3.0.txt and the upstream FFmpeg, Rubber Band, GCC and MinGW notices
+in this directory. ROKOVOX invokes the executable as a separate process.
+
+The package manifest binds these two artifacts:
+  tools/ffmpeg/ffmpeg.exe
+  SHA-256 58866b2215c059c407c00b776b95ce47775ef4ca22cdba0db74cf40da0ac77ea
+  ffmpeg-9.1-win64-corresponding-source.zip
+  SHA-256 bd6d4b634bd43f1bb49e7120bb99e9ad15c633624d6b850d1800bf1e4aee994c
+
+Download the exact corresponding-source ZIP next to the ROKOVOX binary ZIP
+on the same release page. Source access is free. The source archive includes
+the upstream archives and FFmpeg signature, the build recipe and effective
+configuration, and the source packages and patches for statically linked
+runtime components. See REPRODUCE.md inside that archive.
+
+Built with MSYS2 UCRT64 and GCC 16.2.0-7. The retained build environment is
+msys2-ucrt64-toolchain-inputs.zip, SHA-256
+88e9905a957fe6e543cfd5bed053fd9429c048d728527f8b55cdb0e1742d3177.
+DirectShow, local video and pipe PCM are enabled. Rubber Band is linked
+statically with its built-in FFT and resampler. The full configure parameters
+are recorded in the corresponding-source archive.
