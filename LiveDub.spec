@@ -79,10 +79,14 @@ a.binaries = [item for item in a.binaries if item[0].lower() not in ('icuuc.dll'
 a.binaries = [item for item in a.binaries
               if not Path(item[0]).name.startswith('_multiarray_tests.')]
 # Qt hooks collect input contexts implicitly. Qt Widgets uses Windows keyboard input.
-from scripts.portable_release import EXCLUDED_RUNTIME_FILES
+from scripts.portable_release import CLEAN_UNUSED_QT_FILES, EXCLUDED_RUNTIME_FILES
 
 a.binaries = [item for item in a.binaries if Path(item[0]).name.lower() not in EXCLUDED_RUNTIME_FILES]
 a.datas = [item for item in a.datas if Path(item[0]).name.lower() not in EXCLUDED_RUNTIME_FILES]
+# CLEAN uses Qt Widgets and has no PDF image input. Keep software OpenGL.
+if clean_x64:
+    a.binaries = [item for item in a.binaries
+                  if Path(item[0]).name.lower() not in CLEAN_UNUSED_QT_FILES]
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name='ROKOVOX',
           debug=False, bootloader_ignore_signals=False, strip=False,

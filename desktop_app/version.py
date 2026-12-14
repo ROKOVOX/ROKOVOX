@@ -3,5 +3,5 @@
 import re
 
 
-APP_VERSION = '0.11.2'
+APP_VERSION = '1.0.0'
 VERSION_PATTERN = re.compile(r'(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}')

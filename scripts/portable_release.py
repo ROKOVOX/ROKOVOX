@@ -33,6 +33,11 @@ fail = privacy.fail
 check_content = privacy.check_content
 
 ROOT=Path(__file__).resolve().parents[1]
+CLEAN_UNUSED_QT_FILES = frozenset({
+    'qpdf.dll', 'qt6pdf.dll',
+    'qt6qml.dll', 'qt6qmlmeta.dll', 'qt6qmlmodels.dll',
+    'qt6qmlworkerscript.dll', 'qt6quick.dll',
+})
 EXCLUDED_RUNTIME_FILES = frozenset({'qt6virtualkeyboard.dll', 'qtvirtualkeyboardplugin.dll'})
 CLEAN_FFMPEG_ROOT = Path('dist/BL-056E')
 CLEAN_FFMPEG_SHA256 = '58866b2215c059c407c00b776b95ce47775ef4ca22cdba0db74cf40da0ac77ea'
@@ -50,6 +55,7 @@ CLEAN_INPUTS={
     **{'data/'+n:'packaging/clean/'+n for n in ('subtitle-profile.json','npc-voice-pools.json')},
     '.env.example':'packaging/clean/.env.example','README.txt':'packaging/PORTABLE_README.txt'}
 CLEAN_INPUTS.update({
+    'licenses/OpenSSL-AUTHORS.md': 'packaging/clean/licenses/OpenSSL-AUTHORS.md',
     'licenses/ROKOVOX-LICENSE.txt': 'LICENSE',
     'licenses/ROKOVOX-NOTICE.txt': 'NOTICE',
     'licenses/FFmpeg-build.txt': 'packaging/clean/licenses/FFmpeg-build.txt',
@@ -62,16 +68,13 @@ CLEAN_INPUTS.update({
     'licenses/Winpthreads-COPYING.txt': 'packaging/clean/licenses/Winpthreads-COPYING.txt',
     'licenses/numpy-LICENSE.txt': 'packaging/clean/licenses/numpy-LICENSE.txt',
     'licenses/pillow-LICENSE.txt': 'packaging/clean/licenses/pillow-LICENSE.txt',
-    'licenses/PDFium-LICENSE.txt': 'packaging/clean/licenses/PDFium-LICENSE.txt',
-    'licenses/PDFium-AUTHORS.txt': 'packaging/clean/licenses/PDFium-AUTHORS.txt',
-    'licenses/Chromium-LICENSE.txt': 'packaging/clean/licenses/Chromium-LICENSE.txt',
     'licenses/Mesa-11.2.2-COPYING.txt': 'packaging/clean/licenses/Mesa-11.2.2-COPYING.txt',
     'licenses/LLVM-3.6.2-LICENSE.txt': 'packaging/clean/licenses/LLVM-3.6.2-LICENSE.txt',
     'licenses/GPL-3.0.txt': 'packaging/clean/licenses/GPL-3.0.txt',
     'licenses/LGPL-3.0.txt': 'packaging/clean/licenses/LGPL-3.0.txt',
-    'licenses/OpenSSL-3.5.8.txt': 'packaging/clean/licenses/OpenSSL-3.5.8.txt',
+    'licenses/OpenSSL-3.5.10.txt': 'packaging/clean/licenses/OpenSSL-3.5.10.txt',
     'licenses/PortAudio.txt': 'packaging/clean/licenses/PortAudio.txt',
-    'licenses/Python-3.12.14.txt': 'packaging/clean/licenses/Python-3.12.14.txt',
+    'licenses/Python-3.14.11.txt': 'packaging/clean/licenses/Python-3.14.11.txt',
     'licenses/Python-wheels.txt': 'packaging/clean/licenses/Python-wheels.txt',
     'licenses/PyWinRT-3.2.1.txt': 'packaging/clean/licenses/PyWinRT-3.2.1.txt',
     'licenses/THIRD-PARTY-NOTICES.md': 'packaging/clean/licenses/THIRD-PARTY-NOTICES.md',
@@ -85,6 +88,7 @@ PERSONAL_RESOURCES={
 # Approved neutral bytes. Review intentional changes to public seeds before
 # updating these hashes, including changes to device/app settings or artwork.
 NEUTRAL_SHA256 = {
+    'packaging/clean/licenses/OpenSSL-AUTHORS.md': 'b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e',
     'LICENSE': 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30',
     'NOTICE': 'e8033f974d21de6f9952068347f691f0b071452955754b4f6768bcc5b91aaac0',
     'resources/game-profiles/gtavi.json': 'b8090f1ad00ab3f874e31c4608eff0d16397cde5c773ce88ed9b3bfabc562f25',
@@ -104,21 +108,18 @@ NEUTRAL_SHA256 = {
     'packaging/clean/licenses/MinGW-w64-runtime.txt': '1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f',
     'packaging/clean/licenses/MinGW-w64.txt': 'f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1',
     'packaging/clean/licenses/Winpthreads-COPYING.txt': '63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177',
-    'packaging/clean/licenses/numpy-LICENSE.txt': '14256cc3a2c9d32ac284da96b937feb44f72dd90bee2317ac3020166846ad99d',
+    'packaging/clean/licenses/numpy-LICENSE.txt': '596b953e1dcbe829b32ae444387efa15003fc6abdeca8a2179f364a6364c286e',
     'packaging/clean/licenses/pillow-LICENSE.txt': '988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236',
-    'packaging/clean/licenses/PDFium-LICENSE.txt': '1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9',
-    'packaging/clean/licenses/PDFium-AUTHORS.txt': '57b11cf4d954df8d6aa13507db27072c1d74525e11cc6911b4729561775be792',
-    'packaging/clean/licenses/Chromium-LICENSE.txt': '368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b',
     'packaging/clean/licenses/Mesa-11.2.2-COPYING.txt': 'e8800bd573e8f844a5b87cf43cc4d55767314b4e95a6092cf26ce9c6ed00b877',
     'packaging/clean/licenses/LLVM-3.6.2-LICENSE.txt': 'e3bc36440fc927c62d5cc24efeefe225a14d4e34ffeb0c92e430625cce9ee444',
     'packaging/clean/licenses/GPL-3.0.txt': '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903',
     'packaging/clean/licenses/LGPL-3.0.txt': 'da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768',
-    'packaging/clean/licenses/OpenSSL-3.5.8.txt': '7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a',
+    'packaging/clean/licenses/OpenSSL-3.5.10.txt': '7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a',
     'packaging/clean/licenses/PortAudio.txt': 'ec52a1952d701f94e5135719a47376da4ee0b4a0201f1cafb49f61db6480ac3d',
-    'packaging/clean/licenses/Python-3.12.14.txt': '886a0ead2d89030ee62dbff52b04e47ab91998341295bb9c56fb952b4e081c7a',
-    'packaging/clean/licenses/Python-wheels.txt': '2d53c5067e4338615e69366663413ef5aae8fb63e3de5eed7f2e7234e68c58cf',
+    'packaging/clean/licenses/Python-3.14.11.txt': '935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68',
+    'packaging/clean/licenses/Python-wheels.txt': 'fa3ae278221f00e8ea25eceb32f1d118b05b03b94fa7fd3f6a1c41aff21dea05',
     'packaging/clean/licenses/PyWinRT-3.2.1.txt': '6e898069e8b3c6d8d23dc70ac7067cc2b7c9db14c36df873026758db82c0891d',
-    'packaging/clean/licenses/THIRD-PARTY-NOTICES.md': 'd2540f8e5422a084715de870f02a50a1bf5c6606ed82e0bf5937e880cffdd36c',
+    'packaging/clean/licenses/THIRD-PARTY-NOTICES.md': '2c173364575e7c7ce8c51ca62bccb14459392dfb66e7c0863854bab69097e844',
 }
 
 
@@ -734,6 +735,7 @@ def dependency_allowed(name, resources=RESOURCES, *, mode='CLEAN'):
     if metadata and metadata[2] in {'INSTALLER','METADATA','RECORD','WHEEL','REQUESTED',
                                     'DELVEWHEEL','entry_points.txt','top_level.txt'}:return True
     p=Path(rest)
+    if mode=='CLEAN' and p.name.lower() in CLEAN_UNUSED_QT_FILES:return False
     if mode=='CLEAN' and rest.lower().startswith('_sounddevice_data/portaudio-binaries/libportaudio'):
         return rest.lower() == '_sounddevice_data/portaudio-binaries/libportaudio64bit.dll'
     if p.name.lower() in EXCLUDED_RUNTIME_FILES or p.name.startswith('_multiarray_tests.'):return False
