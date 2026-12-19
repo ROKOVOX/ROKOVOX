@@ -9,14 +9,18 @@ ROKOVOX — бесплатное приложение с открытым исх
 - Офлайн-режим воспроизводит совместимые записи из кеша без интернета и ключа. Реплики без подходящей записи пропускаются.
 - Тестовый режим позволяет проверить распознавание и определение говорящего без синтеза.
 
+## Установка на Windows
+
+Когда выпуск станет доступен, скачайте установочный ZIP и SHA256SUMS.txt со страницы релиза. Распакуйте архив, проверьте контрольную сумму и дважды щёлкните Install.cmd. Установщик получит Python и закреплённые зависимости у поставщиков. Запускайте ROKOVOX через ярлык в %LOCALAPPDATA%/ROKOVOX-Community/1.0.0. [Инструкция установки](packaging/source-install/START.ru.md).
+
 ## Запуск из исходников
 
-Нужны Windows 10/11 x64, Python 3.12 x64, устройство вывода звука и установленный язык Windows OCR для игры. Для прямого эфира понадобится источник DirectShow, например совместимое устройство захвата или включённая виртуальная камера OBS. Установите поддерживаемый FFmpeg x64 с DirectShow и Rubber Band из доверенного источника. Приёмка выполнена с FFmpeg 9.1. [Загрузки FFmpeg](https://ffmpeg.org/download.html) · [Зафиксированные входы CLEAN](docs/BUILD.md).
+Нужны Windows 10/11 x64, Python 3.14.11 x64, устройство вывода звука и установленный язык Windows OCR для игры. Для прямого эфира понадобится источник DirectShow, например совместимое устройство захвата или включённая виртуальная камера OBS. Установите поддерживаемый FFmpeg x64 с DirectShow и Rubber Band из доверенного источника. Приёмка выполнена с FFmpeg 9.1. [Загрузки FFmpeg](https://ffmpeg.org/download.html) · [Зафиксированные входы CLEAN](docs/BUILD.md).
 
 ```powershell
-py -3.12 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip==26.3.1
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r packaging/source-install/runtime.lock
 $env:IMAGEIO_FFMPEG_EXE = (Get-Item 'path-to-your-ffmpeg.exe').FullName
 .\.venv\Scripts\python.exe -m scripts.run_source
 ```
@@ -27,6 +31,6 @@ $env:IMAGEIO_FFMPEG_EXE = (Get-Item 'path-to-your-ffmpeg.exe').FullName
 
 ## Windows-дистрибутив и лицензия
 
-Приёмка Windows ZIP идёт отдельно. [Инструкция сборки CLEAN](docs/BUILD.md) · [Лицензии сторонних компонентов](packaging/clean/licenses/THIRD-PARTY-NOTICES.md).
+Публичный Windows-дистрибутив использует установщик из исходников. Конфигурация PyInstaller сохранена для внутренних сборок. FFmpeg распространяется по GPL с доступом к соответствующему архиву исходников. [Подготовка выпуска](docs/BUILD.md) · [Уведомления о зависимостях](packaging/source-install/DEPENDENCIES.md).
 
 Собственный код ROKOVOX распространяется по [Apache-2.0](LICENSE). [NOTICE](NOTICE) описывает атрибуцию и отдельные условия для бренда, игровых материалов и аудио.

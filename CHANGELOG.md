@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
-- Prepared the neutral source distribution of ROKOVOX, based on the 0.11.2 application.
-- Added user and contributor documentation for source setup, offline use and privacy.
-- Documented the separate Windows CLEAN packaging and source delivery requirements.
+- First open-source release of ROKOVOX with neutral game profiles and offline playback.
+- Windows x64 source installer with pinned, publisher-hosted dependencies and an isolated Python 3.14.11 environment.
+- Accepted FFmpeg 9.1 with Rubber Band 4.0.0 and matching source archive.
+- Apache-2.0 application source and bilingual documentation.

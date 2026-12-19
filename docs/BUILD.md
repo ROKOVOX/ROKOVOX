@@ -1,11 +1,13 @@
-# Windows CLEAN package
+# Windows release preparation
 
-Use an x64 Windows Python environment and install `requirements-build.txt`. From the matching BL-056E release-input bundle, place the accepted executable at `dist/BL-056E/candidate/ffmpeg.exe` and the matching archive at `dist/BL-056E/ffmpeg-9.1-win64-corresponding-source.zip`. Their SHA-256 values are in [FFmpeg-build.txt](../packaging/clean/licenses/FFmpeg-build.txt). This checkout does not ship those artifacts. Obtain the exact files from the maintainer's release-input bundle when it becomes available. The [build recipe](ffmpeg/build-ffmpeg.sh) and [reproduction notes](ffmpeg/REPRODUCE.md) describe the source and build environment.
+The public release uses the source installer in `packaging/source-install`. The existing PyInstaller configuration is retained for internal use.
 
-Run the preflight from a clean Git checkout without a pre-existing destination.
+Use the accepted FFmpeg executable and its matching source ZIP. The [FFmpeg notice](../packaging/clean/licenses/FFmpeg-build.txt) records both SHA-256 values. Build inputs are obtained separately from the source repository. Use a clean Git checkout containing the desired release commit and Python 3.14.11 x64.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.portable_release --mode CLEAN --build-id local-clean --destination dist/local-clean
+python packaging/source-install/build_candidate.py . path-to-ffmpeg.exe path-to-ffmpeg-source.zip dist/release
 ```
 
-Add `--action Build` to package with PyInstaller. With an authorized private reference, add `--privacy-reference` and the local installation path for the scan-only comparison. Keep the corresponding FFmpeg source archive beside any published Windows ZIP. The Windows ZIP remains pending separate third-party provenance, licensing and release acceptance. See [third-party notices](../packaging/clean/licenses/THIRD-PARTY-NOTICES.md).
+The script generates the installation ZIP, the separate matching FFmpeg source ZIP and SHA256SUMS.txt. The app code and installation scripts are read from the exact clean Git commit. End users obtain Python and the locked wheels from their official publishers during installation.
+
+Publish the two ZIP files and checksums together on the same release page after acceptance. See the [installer instructions](../packaging/source-install/START.en.md), [dependency notices](../packaging/source-install/DEPENDENCIES.md), [FFmpeg recipe](ffmpeg/build-ffmpeg.sh) and [reproduction notes](ffmpeg/REPRODUCE.md).
